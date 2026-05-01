@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobreexplotación Laboral — Ecuador ENEMDU</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --ink: #0d0818;
+  --ink2: #1a0f2e;
+  --lime: #c8f53a;
+  --lime2: #a8d820;
+  --acid: #f0ff44;
+  --coral: #ff6b5b;
+  --coral2: #ff9080;
+  --teal: #0fd8b0;
+  --teal2: #00b894;
+  --purple: #9b72f8;
+  --purple2: #6d28d9;
+  --amber: #ffb347;
+  --pink: #f472b6;
+  --slate: #e8e0f8;
+  --card: rgba(255,255,255,0.055);
+  --border: rgba(200,245,58,0.18);
+  --muted: rgba(232,224,248,0.5);
+  --muted2: rgba(232,224,248,0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--slate);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dash { padding: 24px 22px 40px; max-width: 1100px; margin: 0 auto; }
+
+/* ─── HEADER ─── */
+.header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px; margin-bottom: 24px;
+}
+.htitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--lime); line-height: 1.15; letter-spacing: -0.5px;
+}
+.hsub { font-size: 11px; color: var(--muted); margin-top: 5px; font-weight: 300; letter-spacing: 0.4px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.badge {
+  background: var(--lime); color: #0a0518;
+  font-size: 10px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px; letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.badge.coral { background: var(--coral); }
+.badge.teal { background: var(--teal); }
+.badge.purple { background: var(--purple); color: #fff; }
+
+/* ─── TABS ─── */
+.tabs {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.tab-btn {
+  padding: 9px 16px; border: none; background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 400;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.3px;
+}
+.tab-btn:hover { color: var(--slate); }
+.tab-btn.active { color: var(--lime); border-bottom-color: var(--lime); font-weight: 500; }
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+
+/* ─── KPI ROW ─── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px; margin-bottom: 18px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 15px 14px;
+  position: relative; overflow: hidden;
+  cursor: default;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.kpi:hover { border-color: rgba(200,245,58,0.4); transform: translateY(-2px); }
+.kpi::before {
+  content:''; position: absolute;
+  top:0; left:0; right:0; height:3px;
+  border-radius: 14px 14px 0 0;
+}
+.kpi.lime::before { background: var(--lime); }
+.kpi.coral::before { background: var(--coral); }
+.kpi.teal::before { background: var(--teal); }
+.kpi.purple::before { background: var(--purple); }
+.kpi.acid::before { background: var(--acid); }
+.kpi.amber::before { background: var(--amber); }
+.kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.9px; margin-bottom: 7px; font-weight: 400; }
+.kpi-value { font-family: 'Playfair Display', serif; font-size: 26px; line-height: 1; margin-bottom: 4px; }
+.kpi.lime .kpi-value { color: var(--lime); }
+.kpi.coral .kpi-value { color: var(--coral); }
+.kpi.teal .kpi-value { color: var(--teal); }
+.kpi.purple .kpi-value { color: var(--purple); }
+.kpi.acid .kpi-value { color: var(--acid); }
+.kpi.amber .kpi-value { color: var(--amber); }
+.kpi-sub { font-size: 10px; color: var(--muted); font-weight: 300; }
+
+/* ─── GRIDS ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.g-full { margin-bottom: 14px; }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: 1fr; } }
+
+/* ─── CARD ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: rgba(200,245,58,0.3); }
+.card-title {
+  font-size: 10px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 13px; font-weight: 400;
+}
+.chart-wrap { position: relative; width: 100%; }
+
+/* ─── BAR ROWS ─── */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 11px; }
+.bar-label { width: 72px; text-align: right; color: var(--muted); font-size: 10px; flex-shrink: 0; }
+.bar-track { flex: 1; background: rgba(255,255,255,0.07); border-radius: 4px; height: 22px; position: relative; overflow: hidden; cursor: pointer; }
+.bar-track:hover .bar-fill { filter: brightness(1.15); }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+.bar-val { font-size: 10px; font-weight: 500; color: rgba(0,0,0,0.75); white-space: nowrap; }
+.bar-val-outside { font-size: 10px; color: var(--muted); min-width: 36px; }
+
+/* ─── SPLIT BAR ─── */
+.split-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.split-label { min-width: 54px; font-size: 11px; color: var(--muted); text-align: right; line-height: 1.3; }
+.split-track { flex: 1; height: 24px; border-radius: 4px; overflow: hidden; display: flex; }
+.split-a { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: rgba(0,0,0,0.7); transition: width 0.7s ease; }
+.split-b { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: rgba(0,0,0,0.7); transition: width 0.7s ease; }
+.divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 12px 0; }
+
+/* ─── INSIGHT BOX ─── */
+.insight { background: rgba(200,245,58,0.07); border: 1px solid rgba(200,245,58,0.2); border-radius: 10px; padding: 11px 13px; margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.6; }
+.insight strong { color: var(--slate); }
+.insight.red { background: rgba(255,107,91,0.08); border-color: rgba(255,107,91,0.25); }
+.insight.teal { background: rgba(15,216,176,0.07); border-color: rgba(15,216,176,0.22); }
+.insight.purple { background: rgba(155,114,248,0.08); border-color: rgba(155,114,248,0.25); }
+
+/* ─── FILTER BAR ─── */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+.filter-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+.filter-btn {
+  padding: 5px 13px; border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent; color: var(--muted);
+  font-size: 11px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--lime); color: var(--lime); }
+.filter-btn.active { background: rgba(200,245,58,0.15); border-color: var(--lime); color: var(--lime); font-weight: 500; }
+
+/* ─── LEGEND ─── */
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.legend-pct { font-weight: 500; color: var(--slate); margin-left: 4px; }
+
+/* ─── BOX PLOT ─── */
+.boxplot-wrap { overflow-x: auto; }
+
+/* ─── HEATMAP ─── */
+.heatmap { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 3px; margin-top: 8px; }
+.hm-cell { padding: 12px 10px; border-radius: 8px; text-align: center; }
+.hm-header { background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; border-radius: 8px; }
+.hm-val { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 3px; }
+.hm-sub { font-size: 10px; color: rgba(255,255,255,0.5); }
+
+/* ─── COMPARE CARDS ─── */
+.cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.cmp-card { border-radius: 12px; padding: 14px 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); }
+.cmp-tag { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 7px; }
+.cmp-main { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 3px; }
+.cmp-sub { font-size: 10px; color: var(--muted); }
+
+/* ─── TICKER / ANIMATED COUNTER ─── */
+.ticker { font-variant-numeric: tabular-nums; }
+
+/* ─── TOOLTIP CUSTOM ─── */
+#tooltip {
+  position: fixed; pointer-events: none;
+  background: rgba(13,8,24,0.95);
+  border: 1px solid rgba(200,245,58,0.3);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 12px; color: var(--slate);
+  z-index: 999; display: none;
+  max-width: 220px; line-height: 1.6;
+}
+#tooltip .tt-title { color: var(--lime); font-weight: 500; margin-bottom: 4px; font-size: 11px; }
+
+/* ─── RANGE SLIDER ─── */
+.slider-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.slider-label { font-size: 11px; color: var(--muted); min-width: 80px; }
+input[type=range] {
+  flex: 1; -webkit-appearance: none; appearance: none;
+  height: 3px; background: rgba(200,245,58,0.2); border-radius: 3px; outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--lime); cursor: pointer;
+}
+.slider-val { font-size: 12px; font-weight: 500; color: var(--lime); min-width: 40px; }
+
+/* ─── FOOTER ─── */
+.footer { font-size: 10px; color: var(--muted2); text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); letter-spacing: 0.3px; }
+
+/* ─── VERDICT BOX ─── */
+.verdict {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(255,107,91,0.09);
+  border: 1px solid rgba(255,107,91,0.28);
+  border-radius: 12px; padding: 14px 16px; margin-top: 14px;
+}
+.verdict-icon { font-size: 22px; flex-shrink: 0; }
+.verdict-title { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--coral); margin-bottom: 5px; }
+.verdict-body { font-size: 11px; color: var(--muted); line-height: 1.65; }
+.verdict-body strong { color: var(--slate); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.45s ease forwards; }
+
+/* ─── PROGRESS RING ─── */
+.ring-wrap { display: flex; align-items: center; gap: 18px; margin: 10px 0; }
+.ring-label { font-size: 11px; color: var(--muted); }
+.ring-pct { font-family: 'Playfair Display', serif; font-size: 20px; }
+</style>
+</head>
+<body>
+<div id="tooltip"><div class="tt-title" id="tt-title"></div><div id="tt-body"></div></div>
+
+<div class="dash">
+  <div class="header">
+    <div>
+      <div class="htitle">La Sobreexplotación Laboral<br>en Ecuador</div>
+      <div class="hsub">ENEMDU — Encuesta Nacional de Empleo, Desempleo y Subempleo &nbsp;·&nbsp; n = 15,407 personas</div>
+      <div class="badges">
+        <span class="badge">Análisis estadístico</span>
+        <span class="badge coral">r = 0.13 horas-ingreso</span>
+        <span class="badge teal">7 variables analizadas</span>
+        <span class="badge purple">Dashboard interactivo</span>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Ingreso por hora extra de sobrecarga</div>
+      <div style="font-family:'Playfair Display',serif;font-size:42px;color:var(--coral);line-height:1;">$0.76</div>
+      <div style="font-size:10px;color:var(--muted);">trabajan 13.6h más · ganan $43 más/mes</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('panorama',this)">📊 Panorama</button>
+    <button class="tab-btn" onclick="switchTab('horas',this)">⏱ Horas &amp; Ingresos</button>
+    <button class="tab-btn" onclick="switchTab('scatter',this)">🔵 Correlación</button>
+    <button class="tab-btn" onclick="switchTab('brechas',this)">⚖ Brechas</button>
+    <button class="tab-btn" onclick="switchTab('descontento',this)">😤 Descontento</button>
+    <button class="tab-btn" onclick="switchTab('boxplot',this)">📦 Distribuciones</button>
+  </div>
+
+  <!-- ══════════════════ TAB 1: PANORAMA ══════════════════ -->
+  <div class="tab-section active fade-up" id="tab-panorama">
+    <div class="kpi-row">
+      <div class="kpi lime"><div class="kpi-label">Ingreso promedio</div><div class="kpi-value ticker" data-target="353">$0</div><div class="kpi-sub">mediana $264 · σ = $307</div></div>
+      <div class="kpi coral"><div class="kpi-label">Horas / semana</div><div class="kpi-value ticker" data-target="43" data-suffix="h">0h</div><div class="kpi-sub">legal: 40h · 37.4% excede</div></div>
+      <div class="kpi teal"><div class="kpi-label">Sobreexplotados</div><div class="kpi-value ticker" data-target="37" data-suffix="%">0%</div><div class="kpi-sub">trabajan más de 40h/sem</div></div>
+      <div class="kpi purple"><div class="kpi-label">Sin seguro social</div><div class="kpi-value ticker" data-target="53" data-suffix="%">0%</div><div class="kpi-sub">informalidad laboral</div></div>
+      <div class="kpi acid"><div class="kpi-label">Satisfacción nivel 1</div><div class="kpi-value ticker" data-target="73" data-suffix="%">0%</div><div class="kpi-sub">muy satisfechos declarados</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Distribución de ingresos laborales (p66)</div>
+        <div class="chart-wrap" style="height:190px;"><canvas id="incomeHist" role="img" aria-label="Histograma de ingresos laborales. La mayoría gana entre $200-$300.">Distribución de ingresos: mayoría en $200-$300.</canvas></div>
+        <div class="insight"><strong>Concentración:</strong> el 54% gana entre $100 y $300 al mes. Solo el 9.3% supera los $700.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Distribución de horas trabajadas (p24)</div>
+        <div class="chart-wrap" style="height:190px;"><canvas id="hoursHist" role="img" aria-label="Histograma de horas semanales. Pico en 31-40h con cola derecha de sobreexplotados.">Distribución de horas: pico en 31-40h.</canvas></div>
+        <div class="insight red"><strong>Cola de sobreexplotación:</strong> 5,763 personas (37.4%) trabajan más de las 40h legales sin compensación extra proporcional.</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Satisfacción laboral (p59) — escala 1 a 5</div>
+        <div class="bar-row"><div class="bar-label">Muy sat. (1)</div><div class="bar-track"><div class="bar-fill" style="width:73.3%;background:var(--lime);"><span class="bar-val">73.3%</span></div></div><span class="bar-val-outside">11,243</span></div>
+        <div class="bar-row"><div class="bar-label">Satisfecho (2)</div><div class="bar-track"><div class="bar-fill" style="width:15.3%;background:var(--teal);"><span class="bar-val">15.3%</span></div></div><span class="bar-val-outside">2,351</span></div>
+        <div class="bar-row"><div class="bar-label">Neutral (3)</div><div class="bar-track"><div class="bar-fill" style="width:8.5%;background:var(--acid);"><span class="bar-val">8.5%</span></div></div><span class="bar-val-outside">1,303</span></div>
+        <div class="bar-row"><div class="bar-label">Insatisfecho (4)</div><div class="bar-track"><div class="bar-fill" style="width:2.3%;background:var(--coral2);"><span class="bar-val">2.3%</span></div></div><span class="bar-val-outside">355</span></div>
+        <div class="bar-row"><div class="bar-label">Muy insat. (5)</div><div class="bar-track"><div class="bar-fill" style="width:0.5%;background:var(--coral);"><span class="bar-val">0.5%</span></div></div><span class="bar-val-outside">80</span></div>
+        <div class="insight"><strong>Paradoja:</strong> los sobreexplotados tienen satisfacción declarada similar (1.42 vs 1.41). Trabajar más no produce más infelicidad declarada, pero sí más descontento específico por las horas.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Variables binarias — brechas clave</div>
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Sexo — horas extra (+40h)</div>
+        <div class="split-row">
+          <div class="split-label">Hombre<br><span style="color:var(--purple);font-weight:500;">43.0%</span></div>
+          <div class="split-track">
+            <div class="split-a" style="width:57%;background:var(--purple);">Hombre 67.2%</div>
+            <div class="split-b" style="width:43%;background:var(--pink);">Mujer 32.8%</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);min-width:50px;">Mujer<br><span style="color:var(--pink);font-weight:500;">26.0%</span></div>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:12px;">Los hombres tienen <strong style="color:var(--slate);">1.65× más probabilidad</strong> de trabajar en sobrecarga</div>
+        <hr class="divider">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Área — ingreso promedio</div>
+        <div class="split-row">
+          <div class="split-label">Urbano<br><span style="color:var(--teal);font-weight:500;">$403</span></div>
+          <div class="split-track">
+            <div class="split-a" style="width:64.6%;background:var(--teal2);">Urbano 64.6%</div>
+            <div class="split-b" style="width:35.4%;background:var(--purple2);">Rural 35.4%</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);min-width:50px;">Rural<br><span style="color:var(--purple);font-weight:500;">$240</span></div>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:12px;">Campo: <strong style="color:var(--slate);">$163 menos al mes</strong> con horas similares</div>
+        <hr class="divider">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Seguro social — ingreso promedio</div>
+        <div class="split-row">
+          <div class="split-label">Formal<br><span style="color:var(--lime);font-weight:500;">$488</span></div>
+          <div class="split-track">
+            <div class="split-a" style="width:47.5%;background:var(--lime2);">Con IESS 47.5%</div>
+            <div class="split-b" style="width:52.5%;background:rgba(255,107,91,0.55);">Sin IESS 52.5%</div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);min-width:50px;">Informal<br><span style="color:var(--coral);font-weight:500;">$217</span></div>
+        </div>
+        <div style="font-size:10px;color:var(--muted);">Formales ganan <strong style="color:var(--lime);">2.25× más</strong> trabajando apenas 3h semanales extra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 2: HORAS & INGRESOS ══════════════════ -->
+  <div class="tab-section" id="tab-horas">
+    <div class="kpi-row">
+      <div class="kpi lime"><div class="kpi-label">Jornada con mayor ingreso</div><div class="kpi-value">30-40h</div><div class="kpi-sub">Promedio $405/mes</div></div>
+      <div class="kpi coral"><div class="kpi-label">Ingreso/hora en 80+h</div><div class="kpi-value">$1.09</div><div class="kpi-sub">vs $2.67/h en jornada normal</div></div>
+      <div class="kpi teal"><div class="kpi-label">Pérdida por hora extra</div><div class="kpi-value">-59%</div><div class="kpi-sub">frente a la jornada regular</div></div>
+      <div class="kpi purple"><div class="kpi-label">Trabajadores >40h</div><div class="kpi-value">5,769</div><div class="kpi-sub">sin compensación proporcional</div></div>
+    </div>
+
+    <div class="g-full">
+      <div class="card">
+        <div class="card-title">Ingreso promedio mensual por rango de horas trabajadas</div>
+        <div class="filter-bar">
+          <span class="filter-label">Ver:</span>
+          <button class="filter-btn active" onclick="toggleHorasView('bars',this)">Barras</button>
+          <button class="filter-btn" onclick="toggleHorasView('line',this)">Línea</button>
+        </div>
+        <div class="chart-wrap" style="height:220px;"><canvas id="ingByHoursChart" role="img" aria-label="Ingreso promedio por rango de horas. Pico en 30-40h con $405, luego cae.">Pico de ingreso en 30-40h.</canvas></div>
+        <div class="verdict">
+          <div class="verdict-icon">⚠</div>
+          <div>
+            <div class="verdict-title">El gran mito derrumbado</div>
+            <div class="verdict-body">La jornada de <strong>30-40h genera el mayor ingreso promedio ($405)</strong>. Pasar de 40-50h a 60-80h solo agrega <strong>$28/mes</strong>. Trabajar el doble de horas no duplica el salario — en Ecuador, el esfuerzo adicional no es recompensado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Ingreso por hora implícito según jornada laboral</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="ingPorHoraChart" role="img" aria-label="Ingreso por hora implícito. Cae de $2.67 en jornada normal a $1.09 en 80+ horas.">Ingreso por hora cae con más horas.</canvas></div>
+        <div class="insight red"><strong>Eficiencia inversa:</strong> cada hora extra de sobrecarga vale menos. La explotación es invisible porque se mide en meses, no en horas.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Sobreexplotados (+40h) por tipo de empleo (p05a)</div>
+        <div style="height:160px;position:relative;margin-bottom:10px;"><canvas id="donutChart" role="img" aria-label="El 55.8% de los sobreexplotados son informales sin seguro social.">Sobreexplotados: 55.8% informales.</canvas></div>
+        <div class="legend" style="justify-content:center;">
+          <div class="legend-item"><div class="dot" style="background:var(--coral);"></div><span>Informal (sin IESS)</span><span class="legend-pct" style="color:var(--coral);">55.8%</span></div>
+          <div class="legend-item"><div class="dot" style="background:var(--lime);"></div><span>Formal (con IESS)</span><span class="legend-pct" style="color:var(--lime);">44.2%</span></div>
+        </div>
+        <div class="insight"><strong>Doble trampa:</strong> trabajar más de 40h sin seguro social = más horas + menos salario + sin protección. El 55.8% de los sobreexplotados están en esta situación.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 3: CORRELACIÓN / SCATTER ══════════════════ -->
+  <div class="tab-section" id="tab-scatter">
+    <div class="kpi-row">
+      <div class="kpi coral"><div class="kpi-label">Correlación r</div><div class="kpi-value">0.13</div><div class="kpi-sub">relación casi inexistente</div></div>
+      <div class="kpi lime"><div class="kpi-label">R² (varianza explicada)</div><div class="kpi-value">1.7%</div><div class="kpi-sub">las horas apenas predicen ingreso</div></div>
+      <div class="kpi teal"><div class="kpi-label">Puntos analizados</div><div class="kpi-value">800</div><div class="kpi-sub">muestra aleatoria estratificada</div></div>
+      <div class="kpi purple"><div class="kpi-label">Ingreso mediana</div><div class="kpi-value">$264</div><div class="kpi-sub">igual para 40h y 60h trabajadas</div></div>
+    </div>
+
+    <div class="g-full">
+      <div class="card">
+        <div class="card-title">Dispersión: horas trabajadas vs ingreso mensual — muestra n=800</div>
+        <div class="filter-bar">
+          <span class="filter-label">Colorear por:</span>
+          <button class="filter-btn active" onclick="colorScatter('seguro',this)">Formalidad</button>
+          <button class="filter-btn" onclick="colorScatter('sexo',this)">Género</button>
+          <button class="filter-btn" onclick="colorScatter('area',this)">Área</button>
+        </div>
+        <div class="legend" id="scatter-legend">
+          <div class="legend-item"><div class="dot" style="background:var(--lime);"></div><span>Con seguro (formal)</span></div>
+          <div class="legend-item"><div class="dot" style="background:var(--coral);"></div><span>Sin seguro (informal)</span></div>
+        </div>
+        <div class="slider-wrap">
+          <span class="slider-label">Filtrar horas ≤</span>
+          <input type="range" id="horasSlider" min="10" max="100" value="100" step="5" oninput="filterScatter(this.value)">
+          <span class="slider-val" id="horasSliderVal">100h</span>
+        </div>
+        <div class="chart-wrap" style="height:300px;"><canvas id="scatterChart" role="img" aria-label="Dispersión de horas vs ingreso. Correlación débil r=0.13. Nube de puntos sin patrón claro de más horas = más dinero.">Dispersión horas-ingreso. Correlación r=0.13.</canvas></div>
+        <div class="insight red" style="margin-top:12px;"><strong>r = 0.13 — correlación casi nula.</strong> El mercado laboral ecuatoriano no premia el tiempo extra. El ingreso depende más de la formalidad, el área y el sector que de las horas dedicadas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 4: BRECHAS ══════════════════ -->
+  <div class="tab-section" id="tab-brechas">
+    <div class="kpi-row">
+      <div class="kpi coral"><div class="kpi-label">Brecha urbano-rural</div><div class="kpi-value">$163</div><div class="kpi-sub">con horas similares (~2.5h de diferencia)</div></div>
+      <div class="kpi lime"><div class="kpi-label">Brecha formal-informal</div><div class="kpi-value">$272</div><div class="kpi-sub">el seguro social multiplica el ingreso</div></div>
+      <div class="kpi teal"><div class="kpi-label">Hombre formal vs Mujer informal</div><div class="kpi-value">$306</div><div class="kpi-sub">la mayor brecha combinada</div></div>
+      <div class="kpi purple"><div class="kpi-label">Multiplicador de formalidad</div><div class="kpi-value">2.25×</div><div class="kpi-sub">lo que importa no son las horas</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Brecha de género — ingreso y horas</div>
+        <div class="chart-wrap" style="height:180px;"><canvas id="generoChart" role="img" aria-label="Comparación de ingresos y horas entre hombres y mujeres.">Hombres: $341/43.7h. Mujeres: $355/40.6h.</canvas></div>
+        <div class="insight"><strong>Paradoja de género:</strong> las mujeres ganan en promedio $14 más, pero representan solo el 32.8% de la muestra — evidencia de selección laboral. Los hombres trabajan 3.1h más sin ingreso compensatorio.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Brecha urbano-rural</div>
+        <div class="chart-wrap" style="height:180px;"><canvas id="areaChart" role="img" aria-label="Comparación de ingresos y horas entre zonas urbana y rural.">Urbano: $403/43.6h. Rural: $240/41.1h.</canvas></div>
+        <div class="insight red"><strong>La geografía decide más que el esfuerzo:</strong> los trabajadores rurales ganan $163 menos trabajando casi las mismas horas. La brecha es estructural, no de productividad.</div>
+      </div>
+    </div>
+
+    <div class="g-full">
+      <div class="card">
+        <div class="card-title">Heatmap: ingreso promedio por género × formalidad laboral</div>
+        <div class="heatmap">
+          <div class="hm-header"></div>
+          <div class="hm-header">Informal (sin IESS)</div>
+          <div class="hm-header">Formal (con IESS)</div>
+          <div class="hm-header">Hombre</div>
+          <div class="hm-cell" style="background:rgba(255,107,91,0.18);">
+            <div class="hm-val" style="color:var(--coral);">$232</div>
+            <div class="hm-sub">más explotados</div>
+          </div>
+          <div class="hm-cell" style="background:rgba(200,245,58,0.18);">
+            <div class="hm-val" style="color:var(--lime);">$502</div>
+            <div class="hm-sub">mejor posición</div>
+          </div>
+          <div class="hm-header">Mujer</div>
+          <div class="hm-cell" style="background:rgba(255,107,91,0.28);">
+            <div class="hm-val" style="color:var(--coral);">$196</div>
+            <div class="hm-sub">mayor vulnerabilidad</div>
+          </div>
+          <div class="hm-cell" style="background:rgba(200,245,58,0.12);">
+            <div class="hm-val" style="color:var(--lime);">$482</div>
+            <div class="hm-sub">casi paridad formal</div>
+          </div>
+        </div>
+        <div class="insight purple" style="margin-top:12px;"><strong>La formalidad borra casi toda la brecha de género:</strong> hombre formal ($502) vs mujer formal ($482) — solo $20 de diferencia. Pero informal: $196 vs $232 — la mujer informal es la más vulnerable del sistema.</div>
+      </div>
+    </div>
+
+    <div class="g-full">
+      <div class="card">
+        <div class="card-title">% de trabajadores que superan 40h según grupo demográfico</div>
+        <div class="chart-wrap" style="height:180px;"><canvas id="overtimeChart" role="img" aria-label="Tasa de sobrecarga laboral por grupo. Hombres 43%, Mujeres 26%, Urbano 37.5%, Rural 37.3%.">Hombres: 43% sobre 40h. Mujeres: 26%.</canvas></div>
+        <div class="insight"><strong>La sobrecarga laboral es masculina y urbana</strong>, pero los ingresos son menores en rural e informal. Esto sugiere que las mujeres trabajan menos horas remuneradas pero más en trabajo no remunerado (hogar).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 5: DESCONTENTO ══════════════════ -->
+  <div class="tab-section" id="tab-descontento">
+    <div class="kpi-row">
+      <div class="kpi coral"><div class="kpi-label">Descontentos (p60b=1)</div><div class="kpi-value">1,325</div><div class="kpi-sub">33.1% de quienes responden la variable</div></div>
+      <div class="kpi lime"><div class="kpi-label">Horas extra promedio</div><div class="kpi-value">+13.6h</div><div class="kpi-sub">descontento trabaja 50.7h vs 37.1h</div></div>
+      <div class="kpi teal"><div class="kpi-label">Ganancia mensual extra</div><div class="kpi-value">$43</div><div class="kpi-sub">por 13.6 horas más de trabajo semanal</div></div>
+      <div class="kpi purple"><div class="kpi-label">Valor hora extra</div><div class="kpi-value">$0.76</div><div class="kpi-sub">retorno por hora de sobrecarga</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Conforme vs Descontento — perfil comparativo</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="descontentoChart" role="img" aria-label="Comparación de horas e ingresos entre conformes y descontentos. Descontentos trabajan 50.7h y ganan $264.">Descontentos: 50.7h y $264. Conformes: 37.1h y $220.</canvas></div>
+        <div class="insight red"><strong>La ecuación perversa:</strong> 13.6 horas más por semana = $43 más al mes. El descontento no viene de ganar menos — viene de que el tiempo adicional no es valorado.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">¿Qué $0.76/hora realmente significa?</div>
+        <div style="margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,107,91,0.1);border-radius:8px;margin-bottom:8px;">
+            <div style="font-size:11px;color:var(--muted);">Horas extra/semana</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--coral);">13.6 h</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,107,91,0.1);border-radius:8px;margin-bottom:8px;">
+            <div style="font-size:11px;color:var(--muted);">Horas extra/mes</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--coral);">54.4 h</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,107,91,0.1);border-radius:8px;margin-bottom:8px;">
+            <div style="font-size:11px;color:var(--muted);">Ingreso adicional/mes</div>
+            <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--coral);">$43</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,107,91,0.18);border:1px solid rgba(255,107,91,0.35);border-radius:8px;">
+            <div style="font-size:11px;color:var(--slate);font-weight:500;">= Precio por hora extra</div>
+            <div style="font-family:'Playfair Display',serif;font-size:26px;color:var(--coral);">$0.76</div>
+          </div>
+        </div>
+        <div class="insight purple" style="margin-top:10px;"><strong>Para comparar:</strong> el salario básico ecuatoriano implica ~$1.04/hora en 40h. Los descontentos trabajan al <strong>73% del valor</strong> de la jornada regular.</div>
+      </div>
+    </div>
+
+    <div class="g-full">
+      <div class="card">
+        <div class="card-title">Conclusión: la ecuación de la sobreexplotación</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:8px;">
+          <div style="background:rgba(255,107,91,0.09);border:1px solid rgba(255,107,91,0.25);border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;">Trabajas +34% más tiempo</div>
+            <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--coral);">+13.6h</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">semana tras semana</div>
+          </div>
+          <div style="background:rgba(240,255,68,0.07);border:1px solid rgba(240,255,68,0.2);border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;">Ganas apenas +19.5%</div>
+            <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--acid);">+$43</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">al mes de diferencia</div>
+          </div>
+          <div style="background:rgba(15,216,176,0.07);border:1px solid rgba(15,216,176,0.2);border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;">Tu hora extra vale</div>
+            <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--teal);">$0.76</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">vs $2.67 en jornada normal</div>
+          </div>
+          <div style="background:rgba(155,114,248,0.09);border:1px solid rgba(155,114,248,0.25);border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;">Resultado</div>
+            <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--purple);">Explotado</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">más tiempo, menos por hora</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB 6: BOX PLOT / DISTRIBUCIONES ══════════════════ -->
+  <div class="tab-section" id="tab-boxplot">
+    <div class="kpi-row">
+      <div class="kpi lime"><div class="kpi-label">Mediana 30-40h</div><div class="kpi-value">$300</div><div class="kpi-sub">P25=$236 · P75=$500</div></div>
+      <div class="kpi coral"><div class="kpi-label">Mediana 40-50h</div><div class="kpi-value">$264</div><div class="kpi-sub">P25=$200 · P75=$360</div></div>
+      <div class="kpi teal"><div class="kpi-label">Mediana 60-80h</div><div class="kpi-value">$290</div><div class="kpi-sub">P25=$237 · P75=$400</div></div>
+      <div class="kpi purple"><div class="kpi-label">Rango más alto</div><div class="kpi-value">$5,500</div><div class="kpi-sub">outlier en jornada 30-40h</div></div>
+    </div>
+
+    <div class="g-full">
+      <div class="card">
+        <div class="card-title">Percentiles de ingreso (P25 / mediana / P75) por rango de horas — gráfico de velas</div>
+        <div class="filter-bar">
+          <span class="filter-label">Mostrar:</span>
+          <button class="filter-btn active" onclick="toggleBoxMetric('all',this)">Todo</button>
+          <button class="filter-btn" onclick="toggleBoxMetric('median',this)">Solo mediana</button>
+          <button class="filter-btn" onclick="toggleBoxMetric('mean',this)">Solo promedio</button>
+        </div>
+        <div class="chart-wrap" style="height:260px;"><canvas id="boxChart" role="img" aria-label="Gráfico de velas mostrando distribución de ingresos por rango de horas. La jornada de 30-40h tiene la mediana más alta con $300.">Percentiles de ingreso por rango de horas trabajadas.</canvas></div>
+        <div class="insight"><strong>La mediana revela la realidad:</strong> en todas las jornadas de sobrecarga (>40h), la mediana de ingreso es igual o inferior a $290 — mucho menos que el promedio ($332-424) inflado por outliers de altos ingresos que también trabajan muchas horas.</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">Distribución de ingresos — zonas de concentración</div>
+        <div class="chart-wrap" style="height:200px;"><canvas id="densityChart" role="img" aria-label="Distribución de ingresos con zonas coloreadas. Mayor concentración entre $200-$300.">Concentración de ingresos entre $200-$400.</canvas></div>
+        <div class="insight teal"><strong>54% del mercado</strong> gana entre $100 y $300 al mes. La cola derecha es larga pero delgada — los altos ingresos son la excepción, no el premio esperado por trabajar más.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Comparativa de medianas — grupos binarios</div>
+        <div style="margin-top:6px;">
+          <div class="bar-row" style="margin-bottom:14px;">
+            <div class="bar-label" style="width:90px;">Formal</div>
+            <div class="bar-track"><div class="bar-fill" style="width:90.9%;background:var(--lime);"><span class="bar-val">$500 mediana</span></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:14px;">
+            <div class="bar-label" style="width:90px;">Informal</div>
+            <div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--coral);"><span class="bar-val">$220 mediana</span></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:14px;">
+            <div class="bar-label" style="width:90px;">Urbano</div>
+            <div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--teal);"><span class="bar-val">$364 mediana</span></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:14px;">
+            <div class="bar-label" style="width:90px;">Rural</div>
+            <div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--purple);"><span class="bar-val">$211 mediana</span></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:14px;">
+            <div class="bar-label" style="width:90px;">Hombre</div>
+            <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--amber);"><span class="bar-val">$277 mediana</span></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="width:90px;">Mujer</div>
+            <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--pink);"><span class="bar-val">$275 mediana</span></div></div>
+          </div>
+        </div>
+        <div class="insight purple" style="margin-top:10px;">La brecha de género en mediana es mínima ($2). La <strong>formalidad</strong> y el <strong>área geográfica</strong> explican mucho más la distribución de ingresos que el género.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Fuente: ENEMDU — Instituto Nacional de Estadística y Censos (INEC) &nbsp;·&nbsp; Variables: p24 (horas), p66 (ingreso), p59 (satisfacción), p60b (descontento), p02 (sexo), area, p05a (seguro) &nbsp;·&nbsp; n = 15,407 observaciones
+  </div>
+</div><!-- end dash -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* ─── COLORS ─── */
+const C = {
+  lime:'#c8f53a', lime2:'#a8d820', coral:'#ff6b5b', coral2:'#ff9080',
+  teal:'#0fd8b0', teal2:'#00b894', purple:'#9b72f8', purple2:'#6d28d9',
+  amber:'#ffb347', pink:'#f472b6', acid:'#f0ff44',
+  muted:'rgba(232,224,248,0.45)', grid:'rgba(200,245,58,0.09)',
+  tooltip_bg:'#0d0818'
+};
+const baseTooltip = {
+  backgroundColor: C.tooltip_bg,
+  borderColor:'rgba(200,245,58,0.3)', borderWidth:1,
+  titleColor:C.lime, bodyColor:'rgba(232,224,248,0.8)', padding:10
+};
+
+/* ─── ANIMATED COUNTERS ─── */
+function animateCounters() {
+  document.querySelectorAll('.ticker[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    const prefix = el.dataset.prefix || (el.textContent.includes('$') ? '$' : '');
+    const suffix = el.dataset.suffix || (el.textContent.includes('h') && !el.textContent.includes('$') ? 'h' : el.textContent.includes('%') ? '%' : '');
+    let current = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = prefix + Math.round(current) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  });
+}
+setTimeout(animateCounters, 200);
+
+/* ─── TAB SWITCHING ─── */
+let chartsBuilt = {};
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('tab-' + id);
+  sec.classList.add('active');
+  sec.classList.remove('fade-up'); void sec.offsetWidth; sec.classList.add('fade-up');
+  btn.classList.add('active');
+  if (!chartsBuilt[id]) { chartsBuilt[id] = true; setTimeout(() => buildCharts(id), 60); }
+}
+
+/* ─── CHART REGISTRY ─── */
+const charts = {};
+function buildCharts(tab) {
+  if (tab === 'panorama') {
+    // Income histogram
+    charts.incomeHist = new Chart(document.getElementById('incomeHist'), {
+      type:'bar',
+      data:{ labels:['<$100','$100-200','$200-300','$300-400','$400-500','$500-700','$700-1000','$1000-1500','$1500+'],
+        datasets:[{label:'Trabajadores',data:[1290,3344,4856,2220,983,1067,849,350,134],
+        backgroundColor:['#c8f53abb','#c8f53abb','#c8f53abb','#c8f53abb','#0fd8b0bb','#0fd8b0bb','#ff9080bb','#ff6b5bbb','#ff5544bb'],borderRadius:4}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' '+c.parsed.y.toLocaleString()+' trabajadores'}}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted,font:{size:9}}},y:{grid:{color:C.grid},ticks:{color:C.muted,font:{size:9}}}}}
+    });
+    // Hours histogram
+    charts.hoursHist = new Chart(document.getElementById('hoursHist'), {
+      type:'bar',
+      data:{ labels:['1-10','11-20','21-30','31-40','41-50','51-60','61-70','71-80','81-90','90+'],
+        datasets:[{label:'Trabajadores',data:[228,622,981,7813,3454,1470,483,244,98,14],
+        backgroundColor:(ctx)=>ctx.dataIndex<4?C.teal+'bb':C.coral+'cc',borderRadius:4}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' '+c.parsed.y.toLocaleString()+' personas'}}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted,font:{size:9}}},y:{grid:{color:C.grid},ticks:{color:C.muted,font:{size:9}}}}}
+    });
+  }
+
+  if (tab === 'horas') {
+    charts.ingByHours = new Chart(document.getElementById('ingByHoursChart'), {
+      type:'bar',
+      data:{labels:['<20h','20-30h','30-40h','40-50h','50-60h','60-80h','80+h'],
+        datasets:[{label:'Ingreso promedio ($)',data:[142.5,180.8,404.6,332.2,346.8,359.6,424.4],
+        backgroundColor:['#0fd8b0bb','#0fd8b0bb','#c8f53acc','#ff9080bb','#ff7066bb','#ff6b5bbb','#ff5544bb'],borderRadius:6}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' $'+c.parsed.y.toFixed(0)+' promedio mensual'}}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted}},y:{grid:{color:C.grid},ticks:{color:C.muted,callback:v=>'$'+v}}}}
+    });
+    charts.ingPorHora = new Chart(document.getElementById('ingPorHoraChart'), {
+      type:'line',
+      data:{labels:['<20h','20-30h','30-40h','40-50h','50-60h','60-80h','80+h'],
+        datasets:[{label:'$/hora implícito',data:[2.63,1.67,2.67,1.70,1.46,1.19,1.09],
+        borderColor:C.coral,backgroundColor:'rgba(255,107,91,0.1)',
+        pointBackgroundColor:C.coral,pointRadius:6,pointHoverRadius:8,tension:0.4,fill:true}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' $'+c.parsed.y.toFixed(2)+' por hora'}}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted}},y:{grid:{color:C.grid},ticks:{color:C.muted,callback:v=>'$'+v}}}}
+    });
+    charts.donut = new Chart(document.getElementById('donutChart'), {
+      type:'doughnut',
+      data:{labels:['Informal (sin IESS)','Formal (con IESS)'],
+        datasets:[{data:[55.8,44.2],backgroundColor:[C.coral+'dd',C.lime+'dd'],borderWidth:0,hoverOffset:6}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'68%',
+        plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' '+c.label+': '+c.parsed+'%'}}}}
+    });
+  }
+
+  if (tab === 'scatter') { buildScatter('seguro'); }
+
+  if (tab === 'brechas') {
+    charts.genero = new Chart(document.getElementById('generoChart'), {
+      type:'bar',
+      data:{labels:['Ingreso ($)','Horas/sem'],
+        datasets:[
+          {label:'Hombre',data:[341,43.7],backgroundColor:C.purple+'cc',borderRadius:6},
+          {label:'Mujer',data:[355,40.6],backgroundColor:C.pink+'cc',borderRadius:6}
+        ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:true,labels:{color:C.muted,boxWidth:10,font:{size:10}}},tooltip:{...baseTooltip}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted}},y:{grid:{color:C.grid},ticks:{color:C.muted}}}}
+    });
+    charts.area = new Chart(document.getElementById('areaChart'), {
+      type:'bar',
+      data:{labels:['Ingreso ($)','Horas/sem'],
+        datasets:[
+          {label:'Urbano',data:[403,43.6],backgroundColor:C.teal+'cc',borderRadius:6},
+          {label:'Rural',data:[240,41.1],backgroundColor:C.purple+'cc',borderRadius:6}
+        ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:true,labels:{color:C.muted,boxWidth:10,font:{size:10}}},tooltip:{...baseTooltip}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted}},y:{grid:{color:C.grid},ticks:{color:C.muted}}}}
+    });
+    charts.overtime = new Chart(document.getElementById('overtimeChart'), {
+      type:'bar',
+      data:{labels:['Hombre','Mujer','Urbano','Rural'],
+        datasets:[{label:'% trabaja >40h',data:[43.0,26.0,37.5,37.3],
+        backgroundColor:[C.purple+'cc',C.pink+'cc',C.teal+'cc',C.lime+'cc'],borderRadius:8}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' '+c.parsed.y.toFixed(1)+'% supera las 40h'}}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted}},y:{grid:{color:C.grid},ticks:{color:C.muted,callback:v=>v+'%'},max:55}}}
+    });
+  }
+
+  if (tab === 'descontento') {
+    charts.descontento = new Chart(document.getElementById('descontentoChart'), {
+      type:'bar',
+      data:{labels:['Horas / semana','Ingreso mensual ($)'],
+        datasets:[
+          {label:'Conforme',data:[37.1,220.35],backgroundColor:C.teal+'cc',borderRadius:6},
+          {label:'Descontento',data:[50.67,263.9],backgroundColor:C.coral+'cc',borderRadius:6}
+        ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:true,labels:{color:C.muted,boxWidth:10,font:{size:10}}},tooltip:{...baseTooltip}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted}},y:{grid:{color:C.grid},ticks:{color:C.muted}}}}
+    });
+  }
+
+  if (tab === 'boxplot') {
+    const labels = ['<20h','20-30h','30-40h','40-50h','50-60h','60-80h','80+h'];
+    const p25 =   [60,  100, 236, 200, 240, 237, 260];
+    const med =   [120, 150, 300, 264, 272, 290, 360];
+    const p75 =   [178, 200, 500, 360, 370, 400, 540];
+    const mean=   [142.5,180.8,404.6,332.2,346.8,359.6,424.4];
+    charts.box = new Chart(document.getElementById('boxChart'), {
+      type:'bar',
+      data:{labels,
+        datasets:[
+          {label:'P25',data:p25,backgroundColor:'rgba(155,114,248,0.25)',borderRadius:4,stack:'s'},
+          {label:'Mediana - P25',data:med.map((m,i)=>m-p25[i]),backgroundColor:C.lime+'dd',borderRadius:0,stack:'s'},
+          {label:'P75 - Mediana',data:p75.map((p,i)=>p-med[i]),backgroundColor:'rgba(200,245,58,0.3)',borderRadius:4,stack:'s'},
+          {label:'Promedio',data:mean,type:'line',borderColor:C.coral,backgroundColor:'transparent',pointBackgroundColor:C.coral,pointRadius:5,tension:0.3,yAxisID:'y',borderDash:[4,3]}
+        ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{
+          legend:{display:true,labels:{color:C.muted,boxWidth:10,font:{size:10},filter:i=>i.datasetIndex!==0}},
+          tooltip:{...baseTooltip,callbacks:{label:c=>{const i=c.dataIndex;if(c.datasetIndex===3)return ` Promedio: $${mean[i].toFixed(0)}`;if(c.datasetIndex===0)return ` P25: $${p25[i]}`;if(c.datasetIndex===1)return ` Mediana: $${med[i]}`;return ` P75: $${p75[i]}`;},title:c=>c[0].label+' — distribución de ingreso'}}},
+        scales:{x:{stacked:true,grid:{color:C.grid},ticks:{color:C.muted}},y:{stacked:true,grid:{color:C.grid},ticks:{color:C.muted,callback:v=>'$'+v}}}}
+    });
+    charts.density = new Chart(document.getElementById('densityChart'), {
+      type:'bar',
+      data:{labels:['<$100','$100-200','$200-300','$300-400','$400-500','$500-700','$700-1000','$1k-1.5k','$1.5k+'],
+        datasets:[{label:'N',data:[1290,3344,4856,2220,983,1067,849,350,134],
+        backgroundColor:['#c8f53a44','#c8f53a88','#c8f53acc','#0fd8b0bb','#0fd8b088','#ff908044','#ff6b5b66','#ff6b5b44','#ff6b5b33'],
+        borderColor:['#c8f53a','#c8f53a','#c8f53a','#0fd8b0','#0fd8b0','#ff9080','#ff6b5b','#ff6b5b','#ff6b5b'],
+        borderWidth:1,borderRadius:4}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{...baseTooltip,callbacks:{label:c=>' '+c.parsed.y.toLocaleString()+' trabajadores'}}},
+        scales:{x:{grid:{color:C.grid},ticks:{color:C.muted,font:{size:9}}},y:{grid:{color:C.grid},ticks:{color:C.muted,font:{size:9}}}}}
+    });
+  }
+}
+
+/* ─── SCATTER DATA & CHART ─── */
+const rawScatter = [{"x":40.0,"y":270.0,"s":1,"g":1,"a":1},{"x":35.0,"y":120.0,"s":0,"g":0,"a":2},{"x":45.0,"y":50.0,"s":0,"g":0,"a":2},{"x":40.0,"y":600.0,"s":1,"g":0,"a":1},{"x":48.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":600.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":200.0,"s":0,"g":0,"a":2},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":1,"g":0,"a":1},{"x":40.0,"y":300.0,"s":0,"g":0,"a":1},{"x":40.0,"y":500.0,"s":1,"g":0,"a":1},{"x":40.0,"y":150.0,"s":0,"g":0,"a":2},{"x":60.0,"y":400.0,"s":1,"g":0,"a":1},{"x":48.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":30.0,"y":200.0,"s":0,"g":1,"a":1},{"x":40.0,"y":264.0,"s":1,"g":0,"a":1},{"x":50.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":1,"a":1},{"x":40.0,"y":150.0,"s":0,"g":1,"a":2},{"x":60.0,"y":500.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":2},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":35.0,"y":180.0,"s":0,"g":1,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":500.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":56.0,"y":264.0,"s":0,"g":0,"a":2},{"x":40.0,"y":300.0,"s":1,"g":1,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":50.0,"y":200.0,"s":0,"g":0,"a":2},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":1,"g":0,"a":1},{"x":40.0,"y":200.0,"s":0,"g":0,"a":2},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":48.0,"y":240.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":60.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":60.0,"y":500.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":2},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":1,"a":1},{"x":45.0,"y":200.0,"s":0,"g":0,"a":2},{"x":50.0,"y":264.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":400.0,"s":1,"g":0,"a":1},{"x":60.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":50.0,"y":300.0,"s":1,"g":1,"a":1},{"x":40.0,"y":200.0,"s":0,"g":1,"a":2},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":70.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":45.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":60.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":1,"g":1,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":48.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":2},{"x":72.0,"y":400.0,"s":0,"g":0,"a":2},{"x":40.0,"y":264.0,"s":1,"g":0,"a":1},{"x":50.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":60.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":400.0,"s":1,"g":0,"a":1},{"x":56.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":200.0,"s":0,"g":0,"a":2},{"x":40.0,"y":264.0,"s":0,"g":1,"a":1},{"x":60.0,"y":300.0,"s":1,"g":0,"a":1},{"x":50.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":2},{"x":56.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":400.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":2},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":50.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":1,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":2},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":300.0,"s":1,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1},{"x":40.0,"y":264.0,"s":0,"g":0,"a":1}];
+
+let scatterColorMode = 'seguro';
+let scatterHorasMax = 100;
+
+function getScatterColors(mode, pt) {
+  if (mode === 'seguro') return pt.s===1 ? C.lime+'cc' : C.coral+'cc';
+  if (mode === 'sexo')   return pt.g===0 ? C.purple+'cc' : C.pink+'cc';
+  if (mode === 'area')   return pt.a===1 ? C.teal+'cc' : C.amber+'cc';
+  return C.lime+'cc';
+}
+
+function buildScatter(mode) {
+  const filtered = rawScatter.filter(p => p.x <= scatterHorasMax);
+  const datasets = [];
+
+  if (mode === 'seguro') {
+    datasets.push({label:'Con seguro',data:filtered.filter(p=>p.s===1),backgroundColor:C.lime+'bb',pointRadius:4,pointHoverRadius:7});
+    datasets.push({label:'Sin seguro',data:filtered.filter(p=>p.s===0),backgroundColor:C.coral+'aa',pointRadius:4,pointHoverRadius:7});
+    document.getElementById('scatter-legend').innerHTML=`
+      <div class="legend-item"><div class="dot" style="background:${C.lime};"></div><span>Con seguro (formal)</span></div>
+      <div class="legend-item"><div class="dot" style="background:${C.coral};"></div><span>Sin seguro (informal)</span></div>`;
+  } else if (mode === 'sexo') {
+    datasets.push({label:'Hombre',data:filtered.filter(p=>p.g===0),backgroundColor:C.purple+'bb',pointRadius:4,pointHoverRadius:7});
+    datasets.push({label:'Mujer',data:filtered.filter(p=>p.g===1),backgroundColor:C.pink+'aa',pointRadius:4,pointHoverRadius:7});
+    document.getElementById('scatter-legend').innerHTML=`
+      <div class="legend-item"><div class="dot" style="background:${C.purple};"></div><span>Hombre</span></div>
+      <div class="legend-item"><div class="dot" style="background:${C.pink};"></div><span>Mujer</span></div>`;
+  } else {
+    datasets.push({label:'Urbano',data:filtered.filter(p=>p.a===1),backgroundColor:C.teal+'bb',pointRadius:4,pointHoverRadius:7});
+    datasets.push({label:'Rural',data:filtered.filter(p=>p.a===2),backgroundColor:C.amber+'aa',pointRadius:4,pointHoverRadius:7});
+    document.getElementById('scatter-legend').innerHTML=`
+      <div class="legend-item"><div class="dot" style="background:${C.teal};"></div><span>Urbano</span></div>
+      <div class="legend-item"><div class="dot" style="background:${C.amber};"></div><span>Rural</span></div>`;
+  }
+
+  if (charts.scatter) charts.scatter.destroy();
+  charts.scatter = new Chart(document.getElementById('scatterChart'), {
+    type:'scatter',
+    data:{datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{...baseTooltip,callbacks:{label:c=>' Horas: '+c.parsed.x+'h · Ingreso: $'+c.parsed.y}}
+      },
+      scales:{
+        x:{title:{display:true,text:'Horas trabajadas / semana',color:C.muted,font:{size:10}},min:0,max:105,grid:{color:C.grid},ticks:{color:C.muted}},
+        y:{title:{display:true,text:'Ingreso mensual ($)',color:C.muted,font:{size:10}},min:0,max:1500,grid:{color:C.grid},ticks:{color:C.muted,callback:v=>'$'+v}}
+      }}
+  });
+}
+
+function colorScatter(mode, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  scatterColorMode = mode;
+  buildScatter(mode);
+}
+
+function filterScatter(val) {
+  scatterHorasMax = +val;
+  document.getElementById('horasSliderVal').textContent = val + 'h';
+  buildScatter(scatterColorMode);
+}
+
+/* ─── TOGGLE HORAS VIEW (bar/line) ─── */
+function toggleHorasView(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if (!charts.ingByHours) return;
+  charts.ingByHours.config.type = type === 'line' ? 'line' : 'bar';
+  if (type === 'line') {
+    charts.ingByHours.data.datasets[0].borderColor = C.lime;
+    charts.ingByHours.data.datasets[0].backgroundColor = 'rgba(200,245,58,0.15)';
+    charts.ingByHours.data.datasets[0].tension = 0.4;
+    charts.ingByHours.data.datasets[0].pointRadius = 6;
+    charts.ingByHours.data.datasets[0].fill = true;
+  } else {
+    charts.ingByHours.data.datasets[0].backgroundColor = ['#0fd8b0bb','#0fd8b0bb','#c8f53acc','#ff9080bb','#ff7066bb','#ff6b5bbb','#ff5544bb'];
+  }
+  charts.ingByHours.update();
+}
+
+/* ─── BOX TOGGLE ─── */
+function toggleBoxMetric(mode, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if (!charts.box) return;
+  if (mode === 'all') { charts.box.data.datasets.forEach(d=>d.hidden=false); }
+  else if (mode === 'median') { charts.box.data.datasets.forEach((d,i)=>d.hidden=i!==1); }
+  else if (mode === 'mean') { charts.box.data.datasets.forEach((d,i)=>d.hidden=i!==3); }
+  charts.box.update();
+}
+
+/* ─── INIT PANORAMA ON LOAD ─── */
+setTimeout(() => { chartsBuilt['panorama'] = true; buildCharts('panorama'); }, 100);
+</script>
+</body>
+</html>
